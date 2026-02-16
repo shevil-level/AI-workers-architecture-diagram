@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Summary Worker – Architecture Diagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #09090b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 2rem;
+    }
+    .page { max-width: 1200px; width: 100%; }
+    @media print {
+      body { background: #09090b; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <svg viewBox="0 0 1200 1060" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ============================================================ -->
+      <!--  DEFINITIONS                                                  -->
+      <!-- ============================================================ -->
+      <defs>
+        <!-- Grid pattern -->
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#16161a" stroke-width="0.8"/>
+        </pattern>
+
+        <!-- Orange gradients -->
+        <linearGradient id="gGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+        <linearGradient id="gGreenSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#ea580c" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="gTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a78bfa"/>
+          <stop offset="100%" stop-color="#8b5cf6"/>
+        </linearGradient>
+        <linearGradient id="gCard" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#141417"/>
+          <stop offset="100%" stop-color="#0f0f12"/>
+        </linearGradient>
+        <linearGradient id="gCardInner" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#111114"/>
+          <stop offset="100%" stop-color="#0c0c0f"/>
+        </linearGradient>
+
+        <!-- Glows and shadows -->
+        <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="120%">
+          <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#000" flood-opacity="0.4"/>
+        </filter>
+        <filter id="heroGlow" x="-10%" y="-20%" width="120%" height="150%">
+          <feDropShadow dx="0" dy="0" stdDeviation="20" flood-color="#f97316" flood-opacity="0.12"/>
+        </filter>
+        <filter id="iconShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.3"/>
+        </filter>
+        <filter id="agentGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f97316" flood-opacity="0.3"/>
+        </filter>
+        <filter id="pillGlow" x="-8%" y="-20%" width="116%" height="140%">
+          <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#f97316" flood-opacity="0.1"/>
+        </filter>
+        <filter id="subtleGlow" x="-4%" y="-4%" width="108%" height="112%">
+          <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f97316" flood-opacity="0.06"/>
+        </filter>
+
+        <radialGradient id="agentAreaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f97316" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Arrow markers (visible arrowheads) -->
+        <marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#f97316"/>
+        </marker>
+        <marker id="arrowPurple" markerWidth="8" markerHeight="6" refX="4" refY="6" orient="auto">
+          <polygon points="0 0, 8 0, 4 6" fill="#a78bfa"/>
+        </marker>
+      </defs>
+
+      <!-- ============================================================ -->
+      <!--  BACKGROUND + GRID                                            -->
+      <!-- ============================================================ -->
+      <rect width="1200" height="1060" fill="#09090b"/>
+      <rect width="1200" height="1060" fill="url(#grid)" opacity="0.8"/>
+
+      <!-- ============================================================ -->
+      <!--  TITLE                                                        -->
+      <!-- ============================================================ -->
+      <text x="600" y="42" text-anchor="middle" fill="#fafafa" font-size="24" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="-0.04em">Executive Summary Worker</text>
+      <text x="600" y="64" text-anchor="middle" fill="#52525b" font-size="12" font-weight="400" font-family="'Inter', sans-serif" letter-spacing="0.01em">Multi-Agent Orchestration</text>
+
+      <!-- Message bubble -->
+      <g filter="url(#cardShadow)">
+        <rect x="430" y="100" width="340" height="36" rx="10" fill="#141417" stroke="#1e1e22" stroke-width="1"/>
+        <text x="600" y="122" text-anchor="middle" fill="#a1a1aa" font-size="12" font-family="'Inter', sans-serif">Natural language query</text>
+      </g>
+
+      <!-- Connection: bubble → step 0 -->
+      <line x1="600" y1="136" x2="600" y2="198" stroke="#f97316" stroke-width="1.5" opacity="0.85" marker-end="url(#arrowOrange)"/>
+
+      <!-- ============================================================ -->
+      <!--  OUTER PLATFORM BOUNDARY                                      -->
+      <!-- ============================================================ -->
+      <rect x="110" y="198" width="980" height="840" rx="16" fill="none" stroke="#f97316" stroke-width="1" stroke-dasharray="8 6" opacity="0.15"/>
+
+      <!-- ============================================================ -->
+      <!--  STEP 0 — UNDERSTAND & VALIDATE                               -->
+      <!-- ============================================================ -->
+      <g filter="url(#cardShadow)">
+        <rect x="180" y="244" width="840" height="52" rx="12" fill="url(#gCard)" stroke="#1e1e22" stroke-width="1"/>
+        <rect x="180" y="244" width="840" height="2.5" rx="1.2" fill="url(#gGreen)" opacity="0.3"/>
+        <text x="600" y="278" text-anchor="middle" fill="#fafafa" font-size="14" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Understand &amp; Validate the Request</text>
+      </g>
+
+      <!-- Connection: step 0 → orchestrator -->
+      <line x1="600" y1="296" x2="600" y2="332" stroke="#f97316" stroke-width="1.5" opacity="0.85" marker-end="url(#arrowOrange)"/>
+
+      <!-- ============================================================ -->
+      <!--  ORCHESTRATOR (HERO CARD)                                     -->
+      <!-- ============================================================ -->
+      <g filter="url(#heroGlow)">
+        <rect x="180" y="332" width="840" height="100" rx="14" fill="url(#gGreen)"/>
+        <text x="600" y="372" text-anchor="middle" fill="#fff" font-size="24" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif" letter-spacing="-0.03em">Orchestrator</text>
+        <text x="600" y="402" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11.5" font-family="'Inter', sans-serif">Decomposes tasks and delegates to specialized agents</text>
+      </g>
+
+      <!-- ============================================================ -->
+      <!--  INTELLIGENCE LAYER                                           -->
+      <!-- ============================================================ -->
+      <text x="130" y="474" fill="#a1a1aa" font-size="10" font-weight="700" font-family="'Inter', sans-serif" letter-spacing="0.12em">INTELLIGENCE LAYER</text>
+      <line x1="130" y1="481" x2="1070" y2="481" stroke="#3f3f46" stroke-width="1"/>
+
+      <!-- Orchestrator → Steps dashed connections -->
+      <line x1="268" y1="432" x2="268" y2="492" stroke="#f97316" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+      <line x1="600" y1="432" x2="600" y2="492" stroke="#f97316" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+      <line x1="932" y1="432" x2="932" y2="492" stroke="#f97316" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+
+      <!-- Step badges -->
+      <circle cx="268" cy="496" r="11" fill="#f97316"/>
+      <text x="268" y="500" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">1</text>
+      <circle cx="600" cy="496" r="11" fill="#f97316"/>
+      <text x="600" y="500" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">2</text>
+      <circle cx="932" cy="496" r="11" fill="#f97316"/>
+      <text x="932" y="500" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">3</text>
+
+      <!-- Badge → card lines -->
+      <line x1="268" y1="507" x2="268" y2="520" stroke="#f97316" stroke-width="1.2" opacity="0.75"/>
+      <line x1="600" y1="507" x2="600" y2="520" stroke="#f97316" stroke-width="1.2" opacity="0.75"/>
+      <line x1="932" y1="507" x2="932" y2="520" stroke="#f97316" stroke-width="1.2" opacity="0.75"/>
+
+      <!-- ============================================================ -->
+      <!--  STEP 1 — UNDERSTAND & PLAN                                   -->
+      <!-- ============================================================ -->
+      <g filter="url(#cardShadow)">
+        <rect x="138" y="520" width="260" height="140" rx="12" fill="url(#gCard)" stroke="#1e1e22" stroke-width="1"/>
+        <rect x="138" y="520" width="260" height="2.5" rx="1.2" fill="url(#gGreen)" opacity="0.35"/>
+        <text x="268" y="562" text-anchor="middle" fill="#fafafa" font-size="14.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Understand &amp; Plan</text>
+
+        <rect x="154" y="580" width="118" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="213" y="598" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Extract Key Filters</text>
+        <rect x="280" y="580" width="102" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="331" y="598" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Sub-Queries</text>
+
+        <rect x="154" y="616" width="118" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="213" y="634" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Understand Intent</text>
+        <rect x="280" y="616" width="102" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="331" y="634" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Chain of thought</text>
+      </g>
+
+      <!-- Horizontal flow: Step 1 → 2 -->
+      <line x1="398" y1="590" x2="428" y2="590" stroke="#f97316" stroke-width="1.5" opacity="0.85" marker-end="url(#arrowOrange)"/>
+
+      <!-- ============================================================ -->
+      <!--  STEP 2 — PARALLEL RESEARCH AGENTS                            -->
+      <!-- ============================================================ -->
+      <g filter="url(#subtleGlow)">
+        <rect x="430" y="520" width="340" height="202" rx="12" fill="url(#gCard)" stroke="#f97316" stroke-opacity="0.2" stroke-width="1"/>
+        <rect x="430" y="520" width="340" height="3" rx="1.5" fill="url(#gGreen)" opacity="0.6"/>
+
+        <text x="600" y="560" text-anchor="middle" fill="#fafafa" font-size="15.5" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">Parallel Research Agents</text>
+        <text x="600" y="576" text-anchor="middle" fill="#71717a" font-size="9" font-family="'Inter', sans-serif">Each subtask gets its own agent, working in parallel</text>
+
+        <!-- Agent Row 1 (5 agents) -->
+        <g filter="url(#agentGlow)">
+          <circle cx="512" cy="614" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="512" y="618" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A1</text>
+
+          <circle cx="556" cy="614" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="556" y="618" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A2</text>
+
+          <circle cx="600" cy="614" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="600" y="618" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A3</text>
+
+          <circle cx="644" cy="614" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="644" y="618" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A4</text>
+
+          <circle cx="688" cy="614" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="688" y="618" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A5</text>
+        </g>
+
+        <!-- Agent Row 2 (4 agents) -->
+        <g filter="url(#agentGlow)">
+          <circle cx="534" cy="650" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="534" y="654" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A6</text>
+
+          <circle cx="578" cy="650" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="578" y="654" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A7</text>
+
+          <circle cx="622" cy="650" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="622" y="654" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A8</text>
+
+          <circle cx="666" cy="650" r="14" fill="#1a1510" stroke="#f97316" stroke-width="1.2"/>
+          <text x="666" y="654" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="600" font-family="'Inter', sans-serif">A9</text>
+        </g>
+
+        <text x="702" y="654" text-anchor="start" fill="#f97316" font-size="11" font-family="'Inter', sans-serif" opacity="0.35" font-weight="600">+N</text>
+
+        <!-- Capability pills: Conversation Search & Analytics Execution -->
+        <rect x="456" y="678" width="142" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="527" y="696" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Conversation Search</text>
+        <rect x="602" y="678" width="142" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="673" y="696" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Analytics Execution</text>
+      </g>
+
+      <!-- Horizontal flow: Step 2 → 3 -->
+      <line x1="770" y1="590" x2="800" y2="590" stroke="#f97316" stroke-width="1.5" opacity="0.85" marker-end="url(#arrowOrange)"/>
+
+      <!-- ============================================================ -->
+      <!--  STEP 3 — COMPILE & SYNTHESIZE                                -->
+      <!-- ============================================================ -->
+      <g filter="url(#cardShadow)">
+        <rect x="802" y="520" width="260" height="140" rx="12" fill="url(#gCard)" stroke="#1e1e22" stroke-width="1"/>
+        <rect x="802" y="520" width="260" height="2.5" rx="1.2" fill="url(#gGreen)" opacity="0.35"/>
+        <text x="932" y="562" text-anchor="middle" fill="#fafafa" font-size="14.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Synthesize &amp; Report</text>
+
+        <rect x="818" y="580" width="118" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="877" y="598" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Process All Data</text>
+        <rect x="944" y="580" width="102" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="995" y="598" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Key Insights</text>
+
+        <rect x="818" y="616" width="118" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="877" y="634" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Recommendations</text>
+        <rect x="944" y="616" width="102" height="28" rx="8" fill="url(#gCardInner)" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="995" y="634" text-anchor="middle" fill="#a1a1aa" font-size="9.5" font-family="'Inter', sans-serif">Next Steps</text>
+      </g>
+
+      <!-- ============================================================ -->
+      <!--  TOOL PROTOCOL LAYER                                          -->
+      <!-- ============================================================ -->
+      <text x="130" y="762" fill="#a1a1aa" font-size="10" font-weight="700" font-family="'Inter', sans-serif" letter-spacing="0.12em">TOOL PROTOCOL LAYER</text>
+      <line x1="130" y1="769" x2="1070" y2="769" stroke="#3f3f46" stroke-width="1"/>
+
+      <!-- Steps → MCP connections -->
+      <line x1="268" y1="660" x2="268" y2="784" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.8"/>
+      <line x1="600" y1="708" x2="600" y2="784" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.8"/>
+
+      <!-- MCP bar -->
+      <g filter="url(#cardShadow)">
+        <rect x="160" y="786" width="880" height="38" rx="10" fill="#13111a" stroke="#a78bfa" stroke-width="0.8" stroke-opacity="0.3"/>
+        <text x="600" y="810" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Model Context Protocol (MCP)</text>
+      </g>
+
+      <!-- ============================================================ -->
+      <!--  DATA & CONTEXT LAYER                                         -->
+      <!-- ============================================================ -->
+      <text x="130" y="848" fill="#a1a1aa" font-size="10" font-weight="700" font-family="'Inter', sans-serif" letter-spacing="0.12em">DATA &amp; CONTEXT LAYER</text>
+      <line x1="130" y1="855" x2="1070" y2="855" stroke="#3f3f46" stroke-width="1"/>
+
+      <!-- MCP → Data connections -->
+      <line x1="280" y1="824" x2="280" y2="870" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+      <line x1="600" y1="824" x2="600" y2="870" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+      <line x1="920" y1="824" x2="920" y2="870" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.75"/>
+
+      <!-- Data layer boundary -->
+      <rect x="130" y="868" width="940" height="118" rx="14" fill="none" stroke="#a78bfa" stroke-width="0.8" stroke-dasharray="7 5" opacity="0.2"/>
+
+      <!-- Data source cards -->
+      <g filter="url(#cardShadow)">
+        <rect x="142" y="880" width="284" height="92" rx="10" fill="#0f0f12" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="284" y="904" text-anchor="middle" fill="#fafafa" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Organizational Context</text>
+        <text x="284" y="924" text-anchor="middle" fill="#a1a1aa" font-size="10" font-family="'Inter', sans-serif">Topics&#x2003;&#x00B7;&#x2003;Rules&#x2003;&#x00B7;&#x2003;Teams&#x2003;&#x00B7;&#x2003;Agents</text>
+        <text x="284" y="944" text-anchor="middle" fill="#71717a" font-size="9" font-family="'Inter', sans-serif">Custom Filters&#x2003;&#x00B7;&#x2003;QA Rubrics&#x2003;&#x00B7;&#x2003;Entity Resolution</text>
+      </g>
+
+      <g filter="url(#cardShadow)">
+        <rect x="448" y="880" width="304" height="92" rx="10" fill="#0f0f12" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="600" y="904" text-anchor="middle" fill="#fafafa" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Conversational Data</text>
+        <text x="600" y="924" text-anchor="middle" fill="#a1a1aa" font-size="10" font-family="'Inter', sans-serif">Transcripts&#x2003;&#x00B7;&#x2003;Sentiment&#x2003;&#x00B7;&#x2003;Insights&#x2003;&#x00B7;&#x2003;Metadata</text>
+        <text x="600" y="944" text-anchor="middle" fill="#71717a" font-size="9" font-family="'Inter', sans-serif">Cross-Channel&#x2003;&#x00B7;&#x2003;Voice / Chat / Email / SMS</text>
+      </g>
+
+      <g filter="url(#cardShadow)">
+        <rect x="774" y="880" width="284" height="92" rx="10" fill="#0f0f12" stroke="#1a1a1e" stroke-width="1"/>
+        <text x="916" y="904" text-anchor="middle" fill="#fafafa" font-size="12.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Analytics &amp; Metrics</text>
+        <text x="916" y="924" text-anchor="middle" fill="#a1a1aa" font-size="10" font-family="'Inter', sans-serif">Satisfaction&#x2003;&#x00B7;&#x2003;Trends&#x2003;&#x00B7;&#x2003;Volume&#x2003;&#x00B7;&#x2003;QA Scores</text>
+        <text x="916" y="944" text-anchor="middle" fill="#71717a" font-size="9" font-family="'Inter', sans-serif">Aggregations&#x2003;&#x00B7;&#x2003;Time-Series&#x2003;&#x00B7;&#x2003;Cohort Analysis</text>
+      </g>
+
+      <!-- ============================================================ -->
+      <!--  PLATFORM INFRASTRUCTURE BAR                                   -->
+      <!-- ============================================================ -->
+      <rect x="130" y="1008" width="940" height="28" rx="8" fill="#0c0c0f" stroke="#161619" stroke-width="1"/>
+      <text x="600" y="1026" text-anchor="middle" fill="#3f3f46" font-size="10" font-weight="500" font-family="'Inter', sans-serif">Tenant Isolation&#x2003;&#x00B7;&#x2003;Async Streaming&#x2003;&#x00B7;&#x2003;Session Persistence&#x2003;&#x00B7;&#x2003;Observability</text>
+
+    </svg>
+  </div>
+</body>
+</html>
